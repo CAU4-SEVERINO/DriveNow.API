@@ -19,5 +19,7 @@ namespace DriveNow.API.Models
         public string Cpf { get; set; } = string.Empty;
 
         public ICollection<Locacao> Locacoes { get; set; } = new List<Locacao>();
+
+        public string FotoClienteCaminho { get; set; }
     }
 }

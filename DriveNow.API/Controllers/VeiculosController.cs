@@ -40,17 +40,22 @@ namespace DriveNow.API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<Veiculo>> Post(Veiculo veiculo)
+        public async Task<ActionResult<Veiculo>> Post([FromForm] Veiculo veiculo, IFormFile foto)
         {
-            veiculo.Placa = veiculo.Placa.ToUpper();
+            if (foto != null && foto.Length > 0)
+            {
+                var nomeArquivo = $"{Guid.NewGuid()}{Path.GetExtension(foto.FileName)}";
+                var pasta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/veiculos");
 
-            var placaExiste = await _context.Veiculos.AnyAsync(v => v.Placa == veiculo.Placa);
-            if (placaExiste)
-                return BadRequest("Placa já cadastrada.");
+                Directory.CreateDirectory(pasta);
 
-            var agenciaExiste = await _context.Agencias.AnyAsync(a => a.Id == veiculo.AgenciaId);
-            if (!agenciaExiste)
-                return BadRequest("Agência não encontrada.");
+                var caminho = Path.Combine(pasta, nomeArquivo);
+
+                using var stream = new FileStream(caminho, FileMode.Create);
+                await foto.CopyToAsync(stream);
+
+                veiculo.FotoVeiculoCaminho = $"/uploads/veiculos/{nomeArquivo}";
+            }
 
             _context.Veiculos.Add(veiculo);
             await _context.SaveChangesAsync();

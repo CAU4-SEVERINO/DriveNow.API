@@ -22,5 +22,7 @@ namespace DriveNow.API.Models
         public Agencia? Agencia { get; set; }
 
         public ICollection<Locacao> Locacoes { get; set; } = new List<Locacao>();
+
+        public string FotoVeiculoCaminho { get; set; }
     }
 }

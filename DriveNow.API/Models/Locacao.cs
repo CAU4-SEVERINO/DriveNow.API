@@ -17,5 +17,8 @@ namespace DriveNow.API.Models
 
         [Column(TypeName = "decimal(18,2)")]
         public decimal ValorTotal { get; set; }
+
+        public string? FotoClienteCaminho { get; set; }
+        public string? FotoVeiculoCaminho { get; set; }
     }
 }

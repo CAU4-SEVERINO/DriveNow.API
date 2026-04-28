@@ -83,6 +83,10 @@ namespace DriveNow.API.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
 
+                    b.Property<string>("FotoClienteCaminho")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasMaxLength(150)
@@ -116,6 +120,12 @@ namespace DriveNow.API.Migrations
                     b.Property<DateTime>("DataRetirada")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("FotoClienteCaminho")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FotoVeiculoCaminho")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<decimal>("ValorTotal")
                         .HasColumnType("decimal(18,2)");
 
@@ -141,6 +151,10 @@ namespace DriveNow.API.Migrations
 
                     b.Property<int>("AgenciaId")
                         .HasColumnType("int");
+
+                    b.Property<string>("FotoVeiculoCaminho")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Modelo")
                         .IsRequired()

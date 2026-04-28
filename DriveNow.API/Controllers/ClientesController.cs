@@ -35,24 +35,21 @@ namespace DriveNow.API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<Cliente>> Post(Cliente cliente)
+        public async Task<ActionResult<Cliente>> Post([FromForm] Cliente cliente, IFormFile foto)
         {
-            cliente.Cpf = new string(cliente.Cpf.Where(char.IsDigit).ToArray());
-
-            if (cliente.Cpf.Length != 11)
-                return BadRequest("CPF inválido. O CPF deve ter 11 dígitos.");
-
-            var emailExiste = await _context.Clientes.AnyAsync(c => c.Email == cliente.Email);
-            if (emailExiste)
-                return BadRequest("E-mail já cadastrado.");
-
-            var cpfExiste = await _context.Clientes.AnyAsync(c => c.Cpf == cliente.Cpf);
-            if (cpfExiste)
-                return BadRequest("CPF já cadastrado.");
+            if (foto != null && foto.Length > 0)
+            {
+                var nomeArquivo = $"{Guid.NewGuid()}{Path.GetExtension(foto.FileName)}";
+                var pasta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/clientes");
+                Directory.CreateDirectory(pasta);
+                var caminho = Path.Combine(pasta, nomeArquivo);
+                using var stream = new FileStream(caminho, FileMode.Create);
+                await foto.CopyToAsync(stream);
+                cliente.FotoClienteCaminho = $"/uploads/clientes/{nomeArquivo}";
+            }
 
             _context.Clientes.Add(cliente);
             await _context.SaveChangesAsync();
-
             return CreatedAtAction(nameof(GetById), new { id = cliente.Id }, cliente);
         }
 
